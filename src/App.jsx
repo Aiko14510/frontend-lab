@@ -1,4 +1,3 @@
-
 import { Routes, Route } from 'react-router-dom'
 import Layout from './components/Layout.jsx'
 import ProtectedRoute from './components/ProtectedRoute.jsx'
@@ -17,7 +16,6 @@ export default function App() {
         <Route path="users" element={<Users />} />
         <Route path="users/:id" element={<UserDetail />} />
         <Route path="login" element={<Login />} />
-
         <Route
           path="profile"
           element={
@@ -26,7 +24,6 @@ export default function App() {
             </ProtectedRoute>
           }
         />
-
         <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>
