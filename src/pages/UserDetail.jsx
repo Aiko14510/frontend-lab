@@ -1,5 +1,7 @@
 
-import { useParams, Link } from 'react-router-dom'
+import { useParams } from 'react-router-dom'
+import { Button } from '../components/ui/Button.jsx'
+import { Card } from '../components/ui/Card.jsx'
 
 const users = [
   { id: 1, name: 'Aastha', email: 'aastha@example.com' },
@@ -14,18 +16,27 @@ export default function UserDetail() {
 
   if (!user) {
     return (
-      <section>
-        <h1>User not found</h1>
-        <Link to="/users">Back to Users</Link>
+      <section className="space-y-4">
+        <h1 className="text-3xl font-bold text-fg">User not found</h1>
+        <Button variant="ghost" onClick={() => window.location.href = '/users'}>
+          Back to Users
+        </Button>
       </section>
     )
   }
 
   return (
-    <section>
-      <h1>{user.name}</h1>
-      <p>Email: {user.email}</p>
-      <Link to="/users">Back to Users</Link>
+    <section className="max-w-lg space-y-6">
+      <h1 className="text-3xl font-bold text-fg">User Details</h1>
+
+      <Card className="space-y-3">
+        <h2 className="text-xl font-semibold text-fg">{user.name}</h2>
+        <p className="text-muted">Email: {user.email}</p>
+
+        <Button variant="ghost" onClick={() => window.location.href = '/users'}>
+          Back to Users
+        </Button>
+      </Card>
     </section>
   )
 }

@@ -1,6 +1,8 @@
 
 import { useEffect, useState } from 'react'
 import { useLocalStorage } from '../hooks/useLocalStorage.js'
+import { Button } from '../components/ui/Button.jsx'
+import { Card } from '../components/ui/Card.jsx'
 
 const users = [
   { id: 1, name: 'Aastha', email: 'aastha@example.com' },
@@ -13,15 +15,10 @@ export default function Users() {
   const [width, setWidth] = useState(window.innerWidth)
 
   useEffect(() => {
-    const handleResize = () => {
-      setWidth(window.innerWidth)
-    }
+    const handleResize = () => setWidth(window.innerWidth)
 
     window.addEventListener('resize', handleResize)
-
-    return () => {
-      window.removeEventListener('resize', handleResize)
-    }
+    return () => window.removeEventListener('resize', handleResize)
   }, [])
 
   const filteredUsers = users.filter((user) =>
@@ -30,27 +27,38 @@ export default function Users() {
   )
 
   return (
-    <section>
-      <h1>Users</h1>
+    <section className="space-y-6">
+      <h1 className="text-3xl font-bold text-fg">Users</h1>
 
-      <p>Viewport width: {width}px</p>
+      <p className="text-muted">Viewport width: {width}px</p>
 
-      <input
-        type="text"
-        placeholder="Search users..."
-        value={search}
-        onChange={(e) => setSearch(e.target.value)}
-      />
+      <div className="flex flex-wrap gap-3">
+        <input
+          type="text"
+          placeholder="Search users..."
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+          className="w-full max-w-md rounded-card border border-line bg-surface p-3 text-fg"
+        />
+
+        <Button variant="ghost" onClick={() => setSearch('')}>
+          Clear search
+        </Button>
+      </div>
 
       {filteredUsers.length > 0 ? (
-        filteredUsers.map((user) => (
-          <div key={user.id}>
-            <h2>{user.name}</h2>
-            <p>{user.email}</p>
-          </div>
-        ))
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {filteredUsers.map((user) => (
+            <Card key={user.id}>
+              <h2 className="text-xl font-semibold text-fg">
+                {user.name}
+              </h2>
+              <p className="mt-2 text-muted">{user.email}</p>
+            </Card>
+          ))}
+        </div>
       ) : (
-        <p>No users found.</p>
+        <p className="text-muted">No users found.</p>
       )}
     </section>
   )
