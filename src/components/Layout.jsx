@@ -1,3 +1,4 @@
+
 import { NavLink, Outlet, useNavigate } from 'react-router-dom'
 import { useTheme } from '../context/ThemeContext.jsx'
 import { useAuth } from '../context/AuthContext.jsx'
@@ -29,6 +30,7 @@ export default function Layout() {
 
           <NavLink
             to="/users"
+            onMouseEnter={() => import('../pages/Users.jsx')}
             className="text-muted hover:text-fg focus-visible:outline-2 focus-visible:outline-primary"
           >
             Users

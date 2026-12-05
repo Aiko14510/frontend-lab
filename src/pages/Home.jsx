@@ -1,8 +1,15 @@
 
+import { useState, lazy, Suspense } from 'react'
 import { Button } from '../components/ui/Button.jsx'
 import { Card } from '../components/ui/Card.jsx'
 
+const LearningDetails = lazy(
+  () => import('../components/LearningDetails.jsx')
+)
+
 export default function Home() {
+  const [showDetails, setShowDetails] = useState(false)
+
   return (
     <section className="space-y-12">
       <div className="flex flex-col items-center gap-8 rounded-card bg-surface p-8 md:flex-row md:justify-between md:p-12">
@@ -48,6 +55,18 @@ export default function Home() {
             Create layouts that work on mobile, tablet, and desktop.
           </p>
         </Card>
+      </div>
+
+      <div className="space-y-4">
+        <Button onClick={() => setShowDetails(true)}>
+          Load learning details
+        </Button>
+
+        {showDetails && (
+          <Suspense fallback={<p role="status">Loading details...</p>}>
+            <LearningDetails />
+          </Suspense>
+        )}
       </div>
     </section>
   )
