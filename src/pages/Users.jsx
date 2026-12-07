@@ -58,8 +58,29 @@ export default function Users() {
     )
   }
 
+  // Reserved space and skeleton placeholders
   if (isPending) {
-    return <p role="status">Loading users…</p>
+    return (
+      <section
+        className="min-h-[500px] space-y-6"
+        aria-busy="true"
+      >
+        <h1 className="text-3xl font-bold text-fg">Users</h1>
+
+        <p role="status" className="text-muted">
+          Loading users…
+        </p>
+
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {[1, 2, 3, 4, 5, 6].map((item) => (
+            <div
+              key={item}
+              className="min-h-32 animate-pulse rounded-card border border-line bg-surface"
+            />
+          ))}
+        </div>
+      </section>
+    )
   }
 
   if (isError) {
@@ -100,7 +121,10 @@ export default function Users() {
             className="w-full rounded-card border border-line bg-surface p-3 text-fg"
           />
 
-          <Button type="submit" disabled={createUserMutation.isPending}>
+          <Button
+            type="submit"
+            disabled={createUserMutation.isPending}
+          >
             {createUserMutation.isPending ? 'Adding…' : 'Add user'}
           </Button>
 

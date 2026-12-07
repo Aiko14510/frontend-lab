@@ -38,4 +38,11 @@ export default defineConfig({
       },
     },
   },
+
+  // Simulate production HTML caching behaviour
+  preview: {
+    headers: {
+      'Cache-Control': 'no-cache',
+    },
+  },
 })
