@@ -112,3 +112,16 @@ This improves loading performance because browsers can reuse cached files instea
 
 The bundle visualizer was used to inspect the production bundle, identify large modules, and understand how application code and dependencies are divided into chunks.
 
+## 7. Short Answers
+
+### 1. Why does Vite dev start faster than Webpack?
+
+Vite uses native ES modules during development instead of bundling the entire application before starting the server. This makes development startup faster.
+
+### 2. What does tree-shaking need from your code?
+
+Tree-shaking works best with ES modules (ESM), using import and export. This allows the bundler to identify and remove unused code.
+
+### 3. Why do vendor chunks help with caching?
+
+Vendor chunks separate third-party libraries from application code. Since dependencies change less frequently, browsers can cache them and reuse them between application updates.
